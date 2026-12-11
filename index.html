@@ -266,6 +266,8 @@
   // رقم الواتساب لي غادي توصل ليه الطلبات (بصيغة دولية بلا + ولا 0)، مثال: 212612345678
   const WHATSAPP_NUMBER = "212679061167";
   const PRICE = 329;
+  // الرابط ديال Google Apps Script (كيسالي بـ /exec). إلا بقى خاوي، الطلبات كتمشي غير للواتساب
+  const SHEET_URL = "";
   /* ================================== */
 
   const COLORS = {camel:"كاميل", noir:"كحل", beige:"بيج"};
@@ -329,6 +331,14 @@
 الهاتف: ${phone}
 المدينة: ${v("city")}
 العنوان: ${v("address")}`;
+
+    if (SHEET_URL) {
+      const data = new URLSearchParams({
+        name: v("name"), phone, city: v("city"), address: v("address"),
+        color: COLORS[v("color")], size: v("size"), qty, total: qty * PRICE
+      });
+      fetch(SHEET_URL, {method: "POST", mode: "no-cors", keepalive: true, body: data}).catch(() => {});
+    }
 
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     $("#orderForm").style.display = "none";

@@ -234,12 +234,13 @@
         <div class="total"><span>المجموع:</span><b><span id="total">329</span> درهم</b></div>
 
         <button type="submit" class="btn">✅ أكدي الطلب</button>
+        <p id="sendErr" class="err" style="text-align:center;margin-top:10px">ما وصلش الطلب، تأكدي من الإنترنت وعاودي كليكي على "أكدي الطلب".</p>
       </form>
 
       <div class="success" id="success">
         <div class="big">🎉</div>
         <h2>شكراً! توصلنا بالطلب ديالك</h2>
-        <p class="hint">غادي يتحل الواتساب، صيفطي الميساج باش نأكدو معاك بسرعة.</p>
+        <p class="hint">غادي نتاصلو بيك فأقرب وقت باش نأكدو معاك الطلب 📞</p>
       </div>
     </div>
   </section>
@@ -263,8 +264,6 @@
 
 <script>
   /* ====== الإعدادات: بدّل هادو ====== */
-  // رقم الواتساب لي غادي توصل ليه الطلبات (بصيغة دولية بلا + ولا 0)، مثال: 212612345678
-  const WHATSAPP_NUMBER = "212679061167";
   const PRICE = 329;
   // الرابط ديال Google Apps Script (كيسالي بـ /exec). إلا بقى خاوي، الطلبات كتمشي غير للواتساب
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbwgqPU2Zkjheo491ZpUhLkA1pOwJe9absVfBTVenLW08hxLCWwVhl1tpKbpr_L1S1iDzA/exec";
@@ -319,39 +318,26 @@
     for (const k in checks){ $("#f-" + k).classList.toggle("invalid", !checks[k]); if (!checks[k]) ok = false; }
     if (!ok){ document.querySelector(".field.invalid input, .field.invalid select").focus(); return; }
 
-    const msg =
-`طلب جديد 🛍️
-المنتوج: باك صاك + بوط مفرّو
-اللون: ${COLORS[v("color")]}
-المقاس: ${v("size")}
-الكمية: ${qty}
-المجموع: ${qty * PRICE} درهم
-—
-الإسم: ${v("name")}
-الهاتف: ${phone}
-المدينة: ${v("city")}
-العنوان: ${v("address")}`;
-
     const btn = $("#orderForm button[type=submit]");
+    const label = btn.textContent;
     btn.disabled = true; btn.textContent = "⏳ كنصيفطو الطلب...";
+    $("#sendErr").style.display = "none";
 
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    const finish = () => {
-      $("#orderForm").style.display = "none";
-      $("#success").style.display = "block";
-      window.scrollTo({top: $("#order").offsetTop - 20, behavior: "smooth"});
-      setTimeout(() => { window.location.href = waUrl; }, 600);
-    };
-
-    if (!SHEET_URL) return finish();
     const data = new URLSearchParams({
       name: v("name"), phone, city: v("city"), address: v("address"),
       color: COLORS[v("color")], size: v("size"), qty, total: qty * PRICE
     });
     Promise.race([
       fetch(SHEET_URL, {method: "POST", mode: "no-cors", body: data}),
-      new Promise(r => setTimeout(r, 6000))
-    ]).catch(() => {}).finally(finish);
+      new Promise(r => setTimeout(r, 10000))
+    ]).then(() => {
+      $("#orderForm").style.display = "none";
+      $("#success").style.display = "block";
+      window.scrollTo({top: $("#order").offsetTop - 20, behavior: "smooth"});
+    }).catch(() => {
+      btn.disabled = false; btn.textContent = label;
+      $("#sendErr").style.display = "block";
+    });
   });
 
   $("#yr").textContent = new Date().getFullYear();

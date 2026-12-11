@@ -85,6 +85,7 @@
   .field select option{background:var(--card)}
   .field input::placeholder{color:#6d6256}
   .field input:focus,.field select:focus{outline:none;border-bottom-color:var(--gold)}
+  .field input:-webkit-autofill,.field input:-webkit-autofill:hover,.field input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 1000px var(--card) inset;caret-color:var(--ink);transition:background-color 9999s}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .qty{display:flex;align-items:center;border:1px solid rgba(255,255,255,.2);width:max-content}
   .qty button{width:44px;height:44px;border:0;background:transparent;color:var(--gold);font-size:22px;cursor:pointer}
@@ -303,13 +304,28 @@
   $("#plus").onclick = () => { if (qty < 10) qty++; updateQty(); };
   $("#minus").onclick = () => { if (qty > 1) qty--; updateQty(); };
 
+  // كيقبل: 06.. / 07.. / 05.. / +212 / 00212 / أرقام عربية / فراغات / رموز مخفية
+  function normPhone(raw){
+    let d = raw.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x660)
+               .replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x6F0)
+               .replace(/\D/g, "");
+    if (d.startsWith("00212")) d = "0" + d.slice(5);
+    else if (d.startsWith("212")) d = "0" + d.slice(3);
+    else if (d.length === 9 && /^[5-7]/.test(d)) d = "0" + d;
+    return d;
+  }
+  // ملي كتصلح الخانة، الخطأ كيختفي ديريكت
+  $$("#orderForm input, #orderForm select").forEach(el => el.addEventListener("input", () => {
+    const f = el.closest(".field"); if (f) f.classList.remove("invalid");
+  }));
+
   $("#orderForm").addEventListener("submit", e => {
     e.preventDefault();
     const v = id => $("#" + id).value.trim();
-    const phone = v("phone").replace(/[\s.-]/g, "");
+    const phone = normPhone(v("phone"));
     const checks = {
       name: v("name").length >= 2,
-      phone: /^(\+212|00212|0)[5-7]\d{8}$/.test(phone),
+      phone: /^0[5-7]\d{8}$/.test(phone),
       city: v("city").length >= 2,
       address: v("address").length >= 3,
       size: !!v("size")

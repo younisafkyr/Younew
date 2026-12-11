@@ -1,6 +1,7 @@
-// كيتلصق فـ Google Sheets > Extensions > Apps Script
+// كيتلصق فـ Apps Script (script.new)
 // كل طلب من اللاندينغ بيج كيتزاد سطر جديد فالورقة "Commandes"
 
+const SPREADSHEET_ID = "1-Xj6DMJJ9x390-d-jb59mvbW0PCY3QAMGLoFzmXRR48";
 const SHEET_NAME = "Commandes";
 const HEADERS = ["التاريخ", "الإسم", "الهاتف", "المدينة", "العنوان", "اللون", "المقاس", "الكمية", "المجموع (درهم)", "الحالة"];
 
@@ -8,7 +9,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     let sh = ss.getSheetByName(SHEET_NAME);
     if (!sh) sh = ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) {

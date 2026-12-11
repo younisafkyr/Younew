@@ -239,7 +239,7 @@
       <div class="success" id="success">
         <div class="big">🎉</div>
         <h2>شكراً! توصلنا بالطلب ديالك</h2>
-        <p class="hint">غادي نتاصلو بيك قريب باش نأكدو معاك.</p>
+        <p class="hint">غادي يتحل الواتساب، صيفطي الميساج باش نأكدو معاك بسرعة.</p>
       </div>
     </div>
   </section>
@@ -332,17 +332,26 @@
 المدينة: ${v("city")}
 العنوان: ${v("address")}`;
 
-    if (SHEET_URL) {
-      const data = new URLSearchParams({
-        name: v("name"), phone, city: v("city"), address: v("address"),
-        color: COLORS[v("color")], size: v("size"), qty, total: qty * PRICE
-      });
-      fetch(SHEET_URL, {method: "POST", mode: "no-cors", keepalive: true, body: data}).catch(() => {});
-    }
+    const btn = $("#orderForm button[type=submit]");
+    btn.disabled = true; btn.textContent = "⏳ كنصيفطو الطلب...";
 
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-    $("#orderForm").style.display = "none";
-    $("#success").style.display = "block";
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    const finish = () => {
+      $("#orderForm").style.display = "none";
+      $("#success").style.display = "block";
+      window.scrollTo({top: $("#order").offsetTop - 20, behavior: "smooth"});
+      setTimeout(() => { window.location.href = waUrl; }, 600);
+    };
+
+    if (!SHEET_URL) return finish();
+    const data = new URLSearchParams({
+      name: v("name"), phone, city: v("city"), address: v("address"),
+      color: COLORS[v("color")], size: v("size"), qty, total: qty * PRICE
+    });
+    Promise.race([
+      fetch(SHEET_URL, {method: "POST", mode: "no-cors", body: data}),
+      new Promise(r => setTimeout(r, 6000))
+    ]).catch(() => {}).finally(finish);
   });
 
   $("#yr").textContent = new Date().getFullYear();

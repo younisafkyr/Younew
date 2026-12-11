@@ -62,27 +62,23 @@
   .perk{background:var(--bg);padding:14px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center}
   .perk i{font-style:normal;color:var(--gold);font-size:14px}
 
-  section{padding:64px 0}
+  section{padding:36px 0}
+  @media(min-width:860px){section{padding:64px 0}}
   section h2{font-family:var(--serif);font-size:30px;font-weight:600;text-align:center;margin-bottom:8px}
-  .sec-sub{text-align:center;color:var(--gold);font-size:13px;letter-spacing:3px;margin-bottom:36px}
-  .features{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-  @media(min-width:700px){.features{grid-template-columns:repeat(2,1fr)}}
+  .sec-sub{text-align:center;color:var(--gold);font-size:13px;letter-spacing:3px;margin-bottom:22px}
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
   @media(min-width:980px){.features{grid-template-columns:repeat(4,1fr)}}
-  .feature{background:var(--bg);padding:30px 26px}
-  .feature .ic{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold);line-height:1}
-  .feature h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:14px 0 6px}
-  .feature p{color:var(--muted);font-size:15px}
+  .feature{background:var(--bg);padding:18px 14px}
+  @media(min-width:860px){.feature{padding:30px 26px}}
+  .feature .ic{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold);line-height:1}
+  .feature h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:8px 0 4px}
+  .feature p{color:var(--muted);font-size:13.5px;line-height:1.6}
 
-  .colors-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .colors-row figure{background:#fff;overflow:hidden;cursor:pointer;position:relative}
-  .colors-row img{transition:transform .5s}
-  .colors-row figure:hover img{transform:scale(1.05)}
-  .colors-row figcaption{position:absolute;inset-inline:0;bottom:0;text-align:center;padding:8px;background:rgba(14,12,10,.82);color:var(--gold-l);font-size:14px;letter-spacing:1px}
 
-  .order{background:var(--card);border:1px solid var(--line);padding:36px 26px;max-width:580px;margin:0 auto;position:relative}
+  .order{background:var(--card);border:1px solid var(--line);padding:28px 22px;max-width:580px;margin:0 auto;position:relative}
   .order::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
   .order h2{margin-bottom:6px}
-  .order .hint{text-align:center;color:var(--muted);margin-bottom:26px;font-size:15px}
+  .order .hint{text-align:center;color:var(--muted);margin-bottom:18px;font-size:15px}
   .field{margin-bottom:16px;position:relative}
   .field label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
   .field input,.field select{width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.2);padding:10px 2px;font:16px var(--sans);background:transparent;color:var(--ink);border-radius:0}
@@ -101,7 +97,7 @@
   .success{display:none;text-align:center;padding:24px 0}
   .success .big{font-family:"Cormorant Garamond",serif;font-size:56px;color:var(--gold);line-height:1;margin-bottom:12px}
 
-  .faq details{border-bottom:1px solid var(--line);padding:18px 4px;max-width:760px;margin-inline:auto}
+  .faq details{border-bottom:1px solid var(--line);padding:14px 4px;max-width:760px;margin-inline:auto}
   .faq summary{font-family:var(--serif);font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"+";color:var(--gold);font-size:22px;font-weight:300}
@@ -165,8 +161,6 @@
       <div class="perks">
         <div class="perk"><i>✦</i>الخلاص عند الاستلام</div>
         <div class="perk"><i>✦</i>التوصيل لكل المدن</div>
-        <div class="perk"><i>✦</i>3 ألوان متوفرين</div>
-        <div class="perk"><i>✦</i>كنتاصلو بيك باش نأكدو</div>
       </div>
     </div>
   </div>
@@ -176,23 +170,13 @@
     <h2>تفاصيل كتفرق</h2>
     <p class="sec-sub">علاش غادي يعجبك</p>
     <div class="features">
-      <div class="feature"><div class="ic">01</div><h3>دافي من الداخل</h3><p>البوط مبطّن بالفرو، مزيان للبرد والشتا.</p></div>
-      <div class="feature"><div class="ic">02</div><h3>صاك أنيق</h3><p>سلسلة ذهبية طويلة وقفل ذهبي، كيتلبس على الكتف ولا كروازي.</p></div>
-      <div class="feature"><div class="ic">03</div><h3>طقم متناسق</h3><p>الصاك والبوط بنفس اللون، ستايل واجد بلا ما تقلبي.</p></div>
-      <div class="feature"><div class="ic">04</div><h3>سهل فاللبسان</h3><p>البوط فيه سانسلة من الجنب، والسمطة مريحة للمشي.</p></div>
+      <div class="feature"><div class="ic">01</div><h3>دافي من الداخل</h3><p>مبطّن بالفرو، مزيان للبرد.</p></div>
+      <div class="feature"><div class="ic">02</div><h3>صاك أنيق</h3><p>سلسلة وقفل ذهبي، على الكتف ولا كروازي.</p></div>
+      <div class="feature"><div class="ic">03</div><h3>طقم متناسق</h3><p>الصاك والبوط بنفس اللون.</p></div>
+      <div class="feature"><div class="ic">04</div><h3>سهل فاللبسان</h3><p>سانسلة من الجنب، ومريح للمشي.</p></div>
     </div>
   </section>
 
-  <!-- COLORS -->
-  <section style="padding-top:0">
-    <h2>ثلاثة ألوان</h2>
-    <p class="sec-sub">اختاري لي كيشبه ليك</p>
-    <div class="colors-row">
-      <figure data-color="camel"><img src="assets/pack-camel.jpg" alt="لون كاميل" loading="lazy"><figcaption>كاميل</figcaption></figure>
-      <figure data-color="noir"><img src="assets/pack-noir.jpg" alt="لون كحل" loading="lazy"><figcaption>كحل</figcaption></figure>
-      <figure data-color="beige"><img src="assets/pack-beige.jpg" alt="لون بيج" loading="lazy"><figcaption>بيج</figcaption></figure>
-    </div>
-  </section>
 
   <!-- ORDER FORM -->
   <section id="order">

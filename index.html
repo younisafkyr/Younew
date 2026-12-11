@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باك الشتا: صاك + بوط مفرّو | 329 درهم</title>
+<meta name="description" content="باك الشتا: صاك بالسلسلة الذهبية + بوط مفرّو من الداخل. 3 ألوان، المقاسات من 37 حتى 40. الثمن 329 درهم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf7f2; --card:#fff; --ink:#2a1d14; --muted:#7a6a5d;
+    --brand:#a0522d; --brand-dark:#7d3d1f; --accent:#b8282e; --gold:#c9a24a;
+    --line:#eadfd3; --ok:#1f8a4c; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Cairo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:84px}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  /* top bar */
+  .topbar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 12px;font-weight:600}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:22px;color:var(--brand-dark);letter-spacing:.5px}
+  .logo span{color:var(--gold)}
+  .hdr-cta{background:var(--brand);color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px}
+
+  /* hero / product */
+  .product{display:grid;grid-template-columns:1fr;gap:22px;padding:22px 0 10px}
+  @media(min-width:860px){.product{grid-template-columns:1.1fr 1fr;align-items:start;padding-top:36px}}
+  .gallery .main{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1}
+  .gallery .main img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+  .thumbs{display:flex;gap:10px;margin-top:10px}
+  .thumbs button{flex:1;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0;aspect-ratio:1/1}
+  .thumbs button.active{border-color:var(--brand)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+
+  .info h1{font-size:28px;line-height:1.35;font-weight:800}
+  @media(min-width:860px){.info h1{font-size:34px}}
+  .info .sub{color:var(--muted);margin-top:6px}
+  .price{display:flex;align-items:baseline;gap:10px;margin:16px 0}
+  .price strong{font-size:38px;font-weight:800;color:var(--accent)}
+  .price small{font-size:18px;font-weight:700;color:var(--accent)}
+  .label{font-weight:700;margin:14px 0 8px}
+  .label em{font-style:normal;color:var(--brand);font-weight:600}
+  .swatches,.sizes{display:flex;gap:10px;flex-wrap:wrap}
+  .swatch{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+  .swatch.active{box-shadow:0 0 0 3px var(--brand)}
+  .size{min-width:56px;height:48px;border:2px solid var(--line);background:#fff;border-radius:12px;font:700 17px "Cairo",sans-serif;cursor:pointer;color:var(--ink)}
+  .size.active{border-color:var(--brand);background:var(--brand);color:#fff}
+  .btn{display:block;width:100%;text-align:center;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:15px;font:800 19px "Cairo",sans-serif;cursor:pointer;text-decoration:none;margin-top:20px;box-shadow:0 6px 18px rgba(184,40,46,.25)}
+  .btn:hover{filter:brightness(1.05)}
+  .perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .perk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+  .perk i{font-style:normal;font-size:20px}
+
+  section{padding:40px 0}
+  section h2{font-size:26px;font-weight:800;text-align:center;margin-bottom:22px}
+  .features{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:700px){.features{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.features{grid-template-columns:repeat(4,1fr)}}
+  .feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .feature .ic{font-size:30px}
+  .feature h3{font-size:18px;margin:6px 0 4px}
+  .feature p{color:var(--muted);font-size:15px}
+
+  .colors-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .colors-row figure{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer}
+  .colors-row figcaption{text-align:center;padding:8px;font-weight:700}
+
+  /* order form */
+  .order{background:#fff;border:2px solid var(--brand);border-radius:20px;padding:24px;max-width:560px;margin:0 auto;box-shadow:0 10px 30px rgba(160,82,45,.12)}
+  .order h2{margin-bottom:6px}
+  .order .hint{text-align:center;color:var(--muted);margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:700;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:16px "Cairo",sans-serif;background:#fffdfb;color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;width:max-content}
+  .qty button{width:46px;height:46px;border:0;background:#f4ece4;font-size:22px;cursor:pointer}
+  .qty span{min-width:50px;text-align:center;font-weight:800;font-size:18px}
+  .total{display:flex;justify-content:space-between;align-items:center;background:#fbf3ec;border-radius:12px;padding:12px 16px;margin-top:6px;font-weight:700}
+  .total b{font-size:24px;color:var(--accent)}
+  .err{color:var(--accent);font-size:14px;margin-top:4px;display:none}
+  .field.invalid input{border-color:var(--accent)}
+  .field.invalid .err{display:block}
+  .success{display:none;text-align:center;padding:20px 0}
+  .success .big{font-size:48px}
+
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;max-width:760px;margin-inline:auto}
+  .faq summary{font-weight:700;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"+";display:inline-block;width:22px;color:var(--brand);font-weight:800}
+  .faq details[open] summary::before{content:"–"}
+  .faq p{color:var(--muted);margin-top:8px}
+
+  footer{background:var(--ink);color:#d9cbbd;text-align:center;padding:24px 16px;font-size:14px}
+
+  .sticky{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:50;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .sticky .p{font-weight:800;color:var(--accent);font-size:20px;white-space:nowrap}
+  .sticky .btn{margin:0;padding:12px;font-size:17px}
+  @media(min-width:860px){.sticky{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<div class="topbar">🚚 التوصيل لجميع المدن ديال المغرب · 💵 الخلاص عند الاستلام</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Younew<span>.</span></div>
+    <a href="#order" class="hdr-cta">طلب دابا</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- PRODUCT -->
+  <div class="product">
+    <div class="gallery">
+      <div class="main"><img id="mainImg" src="assets/pack-camel.jpg" alt="باك صاك + بوط مفرّو - لون كاميل" width="1000" height="1000"></div>
+      <div class="thumbs" id="thumbs">
+        <button class="active" data-color="camel" aria-label="كاميل"><img src="assets/pack-camel.jpg" alt=""></button>
+        <button data-color="noir" aria-label="كحل"><img src="assets/pack-noir.jpg" alt=""></button>
+        <button data-color="beige" aria-label="بيج"><img src="assets/pack-beige.jpg" alt=""></button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h1>باك الشتا ❄️ صاك أنيق + بوط مفرّو</h1>
+      <p class="sub">طقم متناسق: صاك بالسلسلة الذهبية وبوط دافي بالفرو من الداخل، بنفس اللون.</p>
+
+      <div class="price"><strong>329</strong><small>درهم</small><span style="color:var(--muted);font-weight:600">للباك كامل</span></div>
+
+      <div class="label">اللون: <em id="colorName">كاميل</em></div>
+      <div class="swatches" id="swatches">
+        <button class="swatch active" data-color="camel" style="background:#a0582a" aria-label="كاميل"></button>
+        <button class="swatch" data-color="noir" style="background:#1b1b1b" aria-label="كحل"></button>
+        <button class="swatch" data-color="beige" style="background:#d8bfa3" aria-label="بيج"></button>
+      </div>
+
+      <div class="label">المقاس ديال البوط: <em id="sizeName">اختاري المقاس</em></div>
+      <div class="sizes" id="sizes">
+        <button class="size">37</button><button class="size">38</button><button class="size">39</button><button class="size">40</button>
+      </div>
+
+      <a href="#order" class="btn">🛒 اطلبي دابا · الخلاص عند الاستلام</a>
+
+      <div class="perks">
+        <div class="perk"><i>💵</i>الخلاص عند الاستلام</div>
+        <div class="perk"><i>🚚</i>التوصيل لكل المدن</div>
+        <div class="perk"><i>🎨</i>3 ألوان متوفرين</div>
+        <div class="perk"><i>📞</i>كنتاصلو بيك باش نأكدو</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section>
+    <h2>علاش غادي يعجبك هاد الباك؟</h2>
+    <div class="features">
+      <div class="feature"><div class="ic">🧣</div><h3>دافي من الداخل</h3><p>البوط مبطّن بالفرو، مزيان للبرد والشتا.</p></div>
+      <div class="feature"><div class="ic">👜</div><h3>صاك أنيق</h3><p>سلسلة ذهبية طويلة وقفل ذهبي، كيتلبس على الكتف ولا كروازي.</p></div>
+      <div class="feature"><div class="ic">🤎</div><h3>طقم متناسق</h3><p>الصاك والبوط بنفس اللون، ستايل واجد بلا ما تقلبي.</p></div>
+      <div class="feature"><div class="ic">🤐</div><h3>سهل فاللبسان</h3><p>البوط فيه سانسلة من الجنب، والسمطة مريحة للمشي.</p></div>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section style="padding-top:0">
+    <h2>اختاري اللون لي كيعجبك</h2>
+    <div class="colors-row">
+      <figure data-color="camel"><img src="assets/pack-camel.jpg" alt="لون كاميل" loading="lazy"><figcaption>كاميل</figcaption></figure>
+      <figure data-color="noir"><img src="assets/pack-noir.jpg" alt="لون كحل" loading="lazy"><figcaption>كحل</figcaption></figure>
+      <figure data-color="beige"><img src="assets/pack-beige.jpg" alt="لون بيج" loading="lazy"><figcaption>بيج</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section id="order">
+    <div class="order">
+      <form id="orderForm" novalidate>
+        <h2>📦 عمري الطلب ديالك</h2>
+        <p class="hint">عمري المعلومات، وغادي نتاصلو بيك باش نأكدو الطلب.</p>
+
+        <div class="field" id="f-name">
+          <label for="name">الإسم الكامل</label>
+          <input id="name" name="name" autocomplete="name" placeholder="مثال: فاطمة الزهراء">
+          <div class="err">عافاك كتبي الإسم ديالك</div>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">رقم الهاتف</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06XXXXXXXX" dir="ltr" style="text-align:right">
+          <div class="err">رقم الهاتف خاصو يكون صحيح (مثال: 0612345678)</div>
+        </div>
+        <div class="row2">
+          <div class="field" id="f-city">
+            <label for="city">المدينة</label>
+            <input id="city" name="city" placeholder="مثال: الدار البيضاء">
+            <div class="err">كتبي المدينة</div>
+          </div>
+          <div class="field">
+            <label for="color">اللون</label>
+            <select id="color" name="color">
+              <option value="camel">كاميل</option>
+              <option value="noir">كحل</option>
+              <option value="beige">بيج</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" id="f-address">
+          <label for="address">العنوان</label>
+          <input id="address" name="address" autocomplete="street-address" placeholder="الحي، الزنقة، الرقم">
+          <div class="err">كتبي العنوان باش يوصلك الطلب</div>
+        </div>
+        <div class="row2">
+          <div class="field" id="f-size">
+            <label for="size">المقاس</label>
+            <select id="size" name="size">
+              <option value="">اختاري</option>
+              <option>37</option><option>38</option><option>39</option><option>40</option>
+            </select>
+            <div class="err">اختاري المقاس</div>
+          </div>
+          <div class="field">
+            <label>الكمية</label>
+            <div class="qty"><button type="button" id="minus" aria-label="نقص">−</button><span id="qty">1</span><button type="button" id="plus" aria-label="زيد">+</button></div>
+          </div>
+        </div>
+
+        <div class="total"><span>المجموع:</span><b><span id="total">329</span> درهم</b></div>
+
+        <button type="submit" class="btn">✅ أكدي الطلب</button>
+      </form>
+
+      <div class="success" id="success">
+        <div class="big">🎉</div>
+        <h2>شكراً! توصلنا بالطلب ديالك</h2>
+        <p class="hint">غادي نتاصلو بيك قريب باش نأكدو معاك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>أسئلة كتعاود</h2>
+    <details><summary>كيفاش كنخلص؟</summary><p>كتخلصي غير ملي يوصلك الطلب، نقداً للموزع.</p></details>
+    <details><summary>شنو كاين فالباك؟</summary><p>صاك بالسلسلة الذهبية + زوج ديال البوط بنفس اللون، بـ329 درهم.</p></details>
+    <details><summary>شنو المقاسات المتوفرة؟</summary><p>البوط متوفر من 37 حتى 40.</p></details>
+    <details><summary>شحال كياخد التوصيل؟</summary><p>كنتاصلو بيك باش نأكدو الطلب، ومن بعد كنعطيوك مدة التوصيل حسب المدينة ديالك.</p></details>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Younew · الخلاص عند الاستلام · التوصيل لجميع المدن</footer>
+
+<div class="sticky">
+  <div class="p">329 درهم</div>
+  <a href="#order" class="btn">🛒 اطلبي دابا</a>
+</div>
+
+<script>
+  /* ====== الإعدادات: بدّل هادو ====== */
+  // رقم الواتساب لي غادي توصل ليه الطلبات (بصيغة دولية بلا + ولا 0)، مثال: 212612345678
+  const WHATSAPP_NUMBER = "212600000000";
+  const PRICE = 329;
+  /* ================================== */
+
+  const COLORS = {camel:"كاميل", noir:"كحل", beige:"بيج"};
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
+  let qty = 1;
+
+  function setColor(c){
+    const img = $("#mainImg");
+    img.style.opacity = .3;
+    setTimeout(()=>{ img.src = `assets/pack-${c}.jpg`; img.alt = `باك صاك + بوط مفرّو - لون ${COLORS[c]}`; img.style.opacity = 1; }, 120);
+    $("#colorName").textContent = COLORS[c];
+    $$("#thumbs button, #swatches .swatch").forEach(b => b.classList.toggle("active", b.dataset.color === c));
+    $("#color").value = c;
+  }
+  $$("[data-color]").forEach(el => el.addEventListener("click", () => {
+    setColor(el.dataset.color);
+    if (el.tagName === "FIGURE") window.scrollTo({top:0,behavior:"smooth"});
+  }));
+  $("#color").addEventListener("change", e => setColor(e.target.value));
+
+  $$("#sizes .size").forEach(b => b.addEventListener("click", () => {
+    $$("#sizes .size").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    $("#sizeName").textContent = b.textContent;
+    $("#size").value = b.textContent;
+  }));
+  $("#size").addEventListener("change", e => {
+    $$("#sizes .size").forEach(x => x.classList.toggle("active", x.textContent === e.target.value));
+    $("#sizeName").textContent = e.target.value || "اختاري المقاس";
+  });
+
+  function updateQty(){ $("#qty").textContent = qty; $("#total").textContent = qty * PRICE; }
+  $("#plus").onclick = () => { if (qty < 10) qty++; updateQty(); };
+  $("#minus").onclick = () => { if (qty > 1) qty--; updateQty(); };
+
+  $("#orderForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => $("#" + id).value.trim();
+    const phone = v("phone").replace(/[\s.-]/g, "");
+    const checks = {
+      name: v("name").length >= 2,
+      phone: /^(\+212|00212|0)[5-7]\d{8}$/.test(phone),
+      city: v("city").length >= 2,
+      address: v("address").length >= 3,
+      size: !!v("size")
+    };
+    let ok = true;
+    for (const k in checks){ $("#f-" + k).classList.toggle("invalid", !checks[k]); if (!checks[k]) ok = false; }
+    if (!ok){ document.querySelector(".field.invalid input, .field.invalid select").focus(); return; }
+
+    const msg =
+`طلب جديد 🛍️
+المنتوج: باك صاك + بوط مفرّو
+اللون: ${COLORS[v("color")]}
+المقاس: ${v("size")}
+الكمية: ${qty}
+المجموع: ${qty * PRICE} درهم
+—
+الإسم: ${v("name")}
+الهاتف: ${phone}
+المدينة: ${v("city")}
+العنوان: ${v("address")}`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    $("#orderForm").style.display = "none";
+    $("#success").style.display = "block";
+  });
+
+  $("#yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

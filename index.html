@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>باك الشتا: صاك + بوط مفرّو | 272 درهم</title>
-<meta name="description" content="باك الشتا: صاك بالسلسلة الذهبية + بوط مفرّو من الداخل. 3 ألوان، المقاسات من 37 حتى 40. الثمن 272 درهم.">
+<title>باك الشتا: صاك + بوط مفرّو | 269 درهم</title>
+<meta name="description" content="باك الشتا: صاك بالسلسلة الذهبية + بوط مفرّو من الداخل. 3 ألوان، المقاسات من 37 حتى 40. الثمن 269 درهم.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -47,6 +47,10 @@
   .price strong{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1}
   .price small{font-size:18px;color:var(--gold-l)}
   .price span{color:var(--muted);font-size:14px}
+  .price .old{color:var(--muted);font-size:17px;margin-inline-start:6px;text-decoration-color:var(--err)}
+  .price .off{background:var(--gold);color:#15110b;font-size:13px;font-weight:700;padding:3px 8px;letter-spacing:.5px}
+  .promo{color:var(--gold-l);font-size:14px;margin-top:10px}
+  .sticky .p del{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);line-height:1}
   .label{font-size:14px;letter-spacing:.5px;color:var(--muted);margin:22px 0 10px}
   .label em{font-style:normal;color:var(--ink);font-weight:500;margin-inline-start:6px}
   .swatches,.sizes{display:flex;gap:12px;flex-wrap:wrap}
@@ -143,7 +147,8 @@
       <p class="sub">طقم متناسق: صاك بالسلسلة الذهبية وبوط دافي بالفرو من الداخل، بنفس اللون.</p>
 
       <div class="divider"></div>
-      <div class="price"><strong class="gold-text">272</strong><small>درهم</small><span>· للباك كامل</span></div>
+      <div class="price"><strong class="gold-text">269</strong><small>درهم</small><del class="old">329 درهم</del><b class="off" dir="ltr">-18%</b></div>
+      <p class="promo">✦ عرض خاص على الباك كامل: صاك + بوط</p>
 
       <div class="label">اللون: <em id="colorName">كاميل</em></div>
       <div class="swatches" id="swatches">
@@ -231,7 +236,7 @@
           </div>
         </div>
 
-        <div class="total"><span>المجموع:</span><b><span id="total">272</span> درهم</b></div>
+        <div class="total"><span>المجموع:</span><b><span id="total">269</span> درهم</b></div>
 
         <button type="submit" class="btn">أكدي الطلب</button>
         <p id="sendErr" class="err" style="text-align:center;margin-top:10px">ما وصلش الطلب، تأكدي من الإنترنت وعاودي كليكي على "أكدي الطلب".</p>
@@ -250,7 +255,7 @@
     <h2>أسئلة كتعاود</h2>
     <p class="sec-sub">كلشي واضح</p>
     <details><summary>كيفاش كنخلص؟</summary><p>كتخلصي غير ملي يوصلك الطلب، نقداً للموزع.</p></details>
-    <details><summary>شنو كاين فالباك؟</summary><p>صاك بالسلسلة الذهبية + زوج ديال البوط بنفس اللون، بـ272 درهم.</p></details>
+    <details><summary>شنو كاين فالباك؟</summary><p>صاك بالسلسلة الذهبية + زوج ديال البوط بنفس اللون، بـ269 درهم.</p></details>
     <details><summary>شنو المقاسات المتوفرة؟</summary><p>البوط متوفر من 37 حتى 40.</p></details>
     <details><summary>شحال كياخد التوصيل؟</summary><p>كنتاصلو بيك باش نأكدو الطلب، ومن بعد كنعطيوك مدة التوصيل حسب المدينة ديالك.</p></details>
   </section>
@@ -259,13 +264,13 @@
 <footer><span class="logo gold-text">Younew</span>© <span id="yr"></span> · الخلاص عند الاستلام · التوصيل لجميع المدن</footer>
 
 <div class="sticky">
-  <div class="p">272 درهم</div>
+  <div class="p"><del>329 درهم</del>269 درهم</div>
   <a href="#order" class="btn">اطلبي دابا</a>
 </div>
 
 <script>
   /* ====== الإعدادات: بدّل هادو ====== */
-  const PRICE = 272;
+  const PRICE = 269;
   // الرابط ديال Google Apps Script (كيسالي بـ /exec). إلا بقى خاوي، الطلبات كتمشي غير للواتساب
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbwgqPU2Zkjheo491ZpUhLkA1pOwJe9absVfBTVenLW08hxLCWwVhl1tpKbpr_L1S1iDzA/exec";
   /* ================================== */
